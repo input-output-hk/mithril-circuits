@@ -1,14 +1,17 @@
 use rand::rngs::OsRng;
 use std::env;
-use std::fs::File;
+use std::fs::{File, create_dir_all};
 use std::io::{BufReader, BufWriter};
+use std::path::Path;
 
 use midnight_proofs::poly::kzg::params::ParamsKZG;
 use midnight_proofs::utils::SerdeFormat;
 use mithril_circuits::Bls12;
 
 fn create(k: u32) {
-    let path = format!("examples/assets/params_kzg_unsafe_{}", k);
+    let dir = Path::new("examples/assets");
+    create_dir_all(dir).expect("failed to create examples/assets");
+    let path = dir.join(format!("params_kzg_unsafe_{k}"));
     // Step 1: Create an instance of ParamsKZG
     let params: ParamsKZG<Bls12> = ParamsKZG::unsafe_setup(k, OsRng);
 
@@ -21,7 +24,7 @@ fn create(k: u32) {
         .write_custom(&mut writer, SerdeFormat::RawBytesUnchecked)
         .unwrap();
 
-    println!("ParamsKZG written to {}", path);
+    println!("ParamsKZG written to {}", path.display());
 }
 
 fn open(k: u32) -> ParamsKZG<Bls12> {

@@ -111,8 +111,8 @@ benches/                      criterion benchmarks (signature, bls)
 
 Circuit tests read a structured reference string (SRS) from
 `examples/assets/params_kzg_unsafe_<k>`, where `<k>` is the log₂ circuit size (rows = 2^k). This
-directory is empty on a fresh checkout, so generate the params first. `src/main.rs` takes `k` as
-a command-line argument:
+directory is created by the setup command. On a fresh checkout, generate the parameters for the
+circuit size you need.
 
 ```bash
 cargo run --release -- <k>            # e.g. `cargo run --release -- 13`
