@@ -127,7 +127,7 @@ A Poseidon Merkle tree over signer registrations.
 
 ### 4.3 Lottery (`lottery.rs`)
 
-- `target(phi_f, stake, total_stake)` — high-precision (`rug`) conversion of stake share to a
+- `target(phi_f, stake, total_stake)` — high-precision (`dashu`) conversion of stake share to a
   field-element threshold: `target = ⌊(1 − (1−phi_f)^(stake/total)) · modulus⌋`. `phi_f = 1`
   maps to the maximum target (`modulus − 1`, i.e. always eligible).
 - Eligibility for lottery `index`: `ev = Poseidon(prefix, σ_x, σ_y, index)` and the signer
@@ -201,7 +201,7 @@ Plus two aggregation-level constraints:
 5. **`index < num_lotteries`** — the final `lower_than(pre_index, m, 16)`.
 
 `assert!(quorum < num_lotteries)` is a construction-time invariant. Sizing: `test_certificate_small`
-uses `k=13, quorum=6`; medium `k=16, quorum=32`; large `k=21, quorum=1024` — the `k`
+uses `k=13, quorum=3`; medium `k=16, quorum=32`; large `k=21, quorum=1024` — the `k`
 (log₂ rows) grows with the quorum because each signer replays the full MT + signature + lottery
 gadget set.
 
@@ -370,8 +370,11 @@ public-input scheme. The IVC circuit's `K = 19` is fixed and assumes the
 - **KZG params are a prerequisite.** Circuit tests read
   `examples/assets/params_kzg_unsafe_<k>` (empty on fresh checkout). `src/main.rs` takes `k` as a
   command-line argument, so generate with `cargo run --release -- <k>` (e.g.
-  `cargo run --release -- 13`). Some tests use `filecoin_srs(k)` instead and need no local file.
+  `cargo run --release -- 13`).
   `<k>` is the log₂ circuit size; each test declares its own `K` and needs the matching file.
+- Tests that call `filecoin_srs(k)` require a local `bls_filecoin_2p<k>` file in `examples/assets/`
+  or the directory set by `SRS_DIR`. If that file is missing, the loader can derive it from
+  `bls_filecoin_2p19` in the same directory.
 - **Always test with `--release`** — debug proving is extremely slow.
 
 ---

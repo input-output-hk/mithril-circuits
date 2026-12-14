@@ -58,7 +58,7 @@ SNARK proof plus an accumulator. Its contributions are:
   certificate, so every IVC proof is a **standalone proof of the entire certificate chain** — of
   **constant size, independent of the number of certificates or epochs**.
 
-More details can be found in sections of [`DESIGN.md`](./DESIGN.md), which documents the architecture and cryptographic design in full.
+The design document describes the architecture and cryptographic design in full. [Design document](docs/DESIGN.md)
 
 This repository is the **research prototype**: it is where the SNARK-friendly Mithril design was first
 worked out. The **production** implementation, which builds on the design prototyped here, lives
@@ -120,7 +120,10 @@ cargo run --release -- <k>            # e.g. `cargo run --release -- 13`
 
 Each test declares its own `K` (e.g. 13 for `test_certificate_small`, 16 for medium, 21 for
 large, 19 for IVC) and needs the matching params file — generate one per `k` you intend to test.
-Some tests instead call `filecoin_srs(k)` and need no local file.
+
+Tests that call `filecoin_srs(k)` require a local `bls_filecoin_2p<k>` file in `examples/assets/`
+or the directory set by `SRS_DIR`. If that file is missing, the loader can derive it from
+`bls_filecoin_2p19` in the same directory.
 
 Always build and test in `--release`; debug proving is extremely slow.
 
@@ -129,6 +132,9 @@ cargo build --release
 cargo test  --release <substring> -- --nocapture     # e.g. certificate_small, test_ivc_one
 ```
 
+## Benchmark results
+
+The benchmark summary brings together measurements for certificate proofs, IVC chains and native BLS signatures. [Benchmark summary](docs/benchmark.md)
 
 ## License
 

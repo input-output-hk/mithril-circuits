@@ -144,6 +144,9 @@ fn benchmark_aggregate_and_verify_512(c: &mut Criterion) {
 fn benchmark_aggregate_and_verify_1024(c: &mut Criterion) {
     aggregate_and_verify(c, 1024);
 }
+fn benchmark_aggregate_and_verify_2048(c: &mut Criterion) {
+    aggregate_and_verify(c, 2048);
+}
 
 criterion_group!(
     benches,
@@ -153,6 +156,7 @@ criterion_group!(
     benchmark_aggregate_and_verify_128,
     benchmark_aggregate_and_verify_256,
     benchmark_aggregate_and_verify_512,
-    benchmark_aggregate_and_verify_1024
+    benchmark_aggregate_and_verify_1024,
+    benchmark_aggregate_and_verify_2048
 );
 criterion_main!(benches);
